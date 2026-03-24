@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poo Hauler — Knox County's #1 Pet Waste Removal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown: #3D1F00;
+    --orange: #E85D04;
+    --cream: #FFF8EE;
+    --dark: #1A0A00;
+    --mid: #6B3A1F;
+    --light: #FDEBD0;
+    --green: #2D6A2D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--orange);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--cream); }
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  nav a:hover { opacity: 1; color: var(--orange); }
+  .nav-cta {
+    background: var(--orange) !important;
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 4px;
+    opacity: 1 !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232,93,4,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-text {
+    padding: 4rem 3rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+    display: block;
+  }
+  .hero-sub {
+    color: rgba(255,248,238,0.7);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,4,0.4); }
+  .btn-ghost {
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn-ghost:hover { opacity: 1; }
+
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 3rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card {
+    background: linear-gradient(135deg, var(--mid), var(--brown));
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    border: 1px solid rgba(232,93,4,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    max-width: 340px;
+    width: 100%;
+  }
+  .hero-emoji { font-size: 5rem; display: block; margin-bottom: 1rem; animation: wobble 3s ease-in-out infinite; }
+  .hero-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .hero-card p { color: rgba(255,248,238,0.7); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; }
+  .phone-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s;
+  }
+  .phone-big:hover { color: #ff7f2a; }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--orange);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker span {
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    padding: 0 2rem;
+  }
+  .ticker span::after { content: '💩'; margin-left: 2rem; }
+
+  /* ── WHY ── */
+  .section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--brown);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    color: var(--mid);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 3.5rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1.5px solid rgba(61,31,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(61,31,0,0.1); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--brown); }
+  .card p { font-size: 0.92rem; line-height: 1.6; color: var(--mid); }
+
+  /* ── SPRING PROMO ── */
+  .promo {
+    background: var(--dark);
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .promo::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232,93,4,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .promo-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .promo-text .section-label { color: var(--orange); }
+  .promo-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .promo-text h2 span { color: var(--orange); }
+  .promo-text p { color: rgba(255,248,238,0.7); line-height: 1.7; margin-bottom: 2rem; }
+  .promo-features { list-style: none; }
+  .promo-features li {
+    color: rgba(255,248,238,0.85);
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .promo-features li:last-child { border: none; }
+  .promo-features li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+
+  .promo-visual {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+  }
+  .season-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .season-card .emoji { font-size: 2.5rem; flex-shrink: 0; }
+  .season-card h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--cream); letter-spacing: 1px; }
+  .season-card p { font-size: 0.85rem; color: rgba(255,248,238,0.55); line-height: 1.5; }
+
+  /* ── SERVICE AREA ── */
+  .area-section {
+    background: var(--light);
+    padding: 6rem 2rem;
+  }
+  .area-inner { max-width: 1100px; margin: 0 auto; }
+  .area-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .area-map {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 2px solid rgba(61,31,0,0.1);
+    text-align: center;
+  }
+  .area-map .map-placeholder {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-radius: 10px;
+    padding: 3rem 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 4rem;
+  }
+  .area-map h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--brown); letter-spacing: 1px; }
+  .area-map p { color: var(--mid); font-size: 0.9rem; margin-top: 0.5rem; }
+  .area-list h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--brown); margin-bottom: 1rem; }
+  .area-list p { color: var(--mid); line-height: 1.7; margin-bottom: 1.5rem; }
+  .towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .town {
+    background: white;
+    border: 1.5px solid rgba(61,31,0,0.12);
+    border-radius: 20px;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  /* ── TESTIMONIALS / SOCIAL ── */
+  .social-proof {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .post-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.75rem;
+    border: 1.5px solid rgba(61,31,0,0.08);
+  }
+  .post-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .post-avatar {
+    width: 42px; height: 42px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .post-header h4 { font-weight: 700; font-size: 0.9rem; color: var(--brown); }
+  .post-header span { font-size: 0.8rem; color: var(--mid); }
+  .post-card p { font-size: 0.9rem; line-height: 1.6; color: var(--mid); }
+  .stars { color: #f59e0b; font-size: 0.85rem; margin-top: 0.75rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--orange);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '💩';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.06;
+    top: -4rem;
+    right: -3rem;
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: white;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    position: relative;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: white;
+    color: var(--orange);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+  .btn-outline-white {
+    border: 2px solid white;
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: background 0.15s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.15); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 4rem 2rem 2rem;
+    color: rgba(255,248,238,0.5);
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+  .footer-brand h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--orange);
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+  .footer-col h4 {
+    color: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-col a { display: block; color: rgba(255,248,238,0.5); text-decoration: none; font-size: 0.9rem; padding: 0.25rem 0; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom { text-align: center; font-size: 0.8rem; }
+  .footer-bottom strong { color: var(--orange); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 3rem 1.5rem 1rem; }
+    .hero-visual { padding: 1.5rem; }
+    .promo-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .area-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Poo<span>Hauler</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#area">Service Area</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:2079753039" class="nav-cta">📞 Call Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Knox County, Maine's #1 Pet Waste Service</div>
+    <h1>We Haul<em>the Poo</em>So You Don't Have To</h1>
+    <p class="hero-sub">Reliable, professional yard waste removal for dog owners across Knox County. Weekly, bi-weekly, or one-time cleanups — we've got your yard (and your nose) covered.</p>
+    <div class="hero-actions">
+      <a href="tel:2079753039" class="btn-primary">📞 Call 207-975-3039</a>
+      <a href="#services" class="btn-ghost">See Our Services →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="hero-emoji">💩</span>
+      <h2>Poo Hauler</h2>
+      <p>Knox County's first & proudest pet waste removal service. We handle the dirty work.</p>
+      <a href="tel:2079753039" class="phone-big">207-975-3039</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>PET WASTE REMOVAL</span><span>KNOX COUNTY MAINE</span><span>WEEKLY SERVICE</span><span>CERTIFIED & INSURED</span><span>FREE QUOTES</span><span>CALL NOW</span><span>PET WASTE REMOVAL</span><span>KNOX COUNTY MAINE</span><span>WEEKLY SERVICE</span><span>CERTIFIED & INSURED</span><span>FREE QUOTES</span><span>CALL NOW</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" style="background: white; padding: 6rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">What We Do</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1; color:var(--brown); letter-spacing:1px; margin-bottom:1rem;">Clean Yard.<br>Happy Dog. Happy You.</h2>
+    <p class="section-intro">No contracts. No hassle. We show up, clean up, and leave your yard fresh so you can enjoy it again.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🗓️</div>
+        <h3>Weekly Service</h3>
+        <p>Never worry about a messy yard again. We visit every week to keep things clean all season long.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📅</div>
+        <h3>Bi-Weekly Service</h3>
+        <p>Perfect for smaller dogs or yards. We come every two weeks and take care of business.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⭐</div>
+        <h3>One-Time Cleanup</h3>
+        <p>Winter thaw? Spring cleanup? Let us tackle months of buildup in a single visit.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏡</div>
+        <h3>Residential Yards</h3>
+        <p>We serve homes of all sizes across Knox County — from small city lots to large rural properties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRING PROMO -->
+<section class="promo">
+  <div class="promo-inner">
+    <div class="promo-text">
+      <p class="section-label">Spring Is Coming</p>
+      <h2>Winter <span>Covers</span> It. Spring <span>Reveals</span> It.</h2>
+      <p>The snow is melting and the truth is coming out. Months of buried waste is rising to the surface — don't let your backyard become a minefield. Book a spring cleanup today before the warm weather hits.</p>
+      <ul class="promo-features">
+        <li>Full yard walkthrough & cleanup</li>
+        <li>All waste properly bagged & removed</li>
+        <li>Deodorizing treatment available</li>
+        <li>Same-week scheduling available</li>
+        <li>No long-term contracts required</li>
+      </ul>
+      <br>
+      <a href="tel:2079753039" class="btn-primary">Book Spring Cleanup →</a>
+    </div>
+    <div class="promo-visual">
+      <div class="season-card">
+        <div class="emoji">❄️</div>
+        <div>
+          <h4>Winter Covers It</h4>
+          <p>Snow hides the mess all winter long, giving you a false sense of security.</p>
+        </div>
+      </div>
+      <div class="season-card">
+        <div class="emoji">🌸</div>
+        <div>
+          <h4>Spring Highlights It</h4>
+          <p>Warmer temps reveal everything. That's where we come in — fast.</p>
+        </div>
+      </div>
+      <div class="season-card">
+        <div class="emoji">✅</div>
+        <div>
+          <h4>We Handle It</h4>
+          <p>One call and your yard is fresh, clean, and safe for the whole family.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section id="area" class="area-section">
+  <div class="area-inner">
+    <p class="section-label">Where We Serve</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1; color:var(--brown); letter-spacing:1px; margin-bottom:0.5rem;">All Across Knox County</h2>
+    <div class="area-grid">
+      <div class="area-map">
+        <div class="map-placeholder">🗺️</div>
+        <h3>Knox County, Maine</h3>
+        <p>Proudly serving communities throughout the Midcoast region.</p>
+      </div>
+      <div class="area-list">
+        <h3>We Serve Your Town</h3>
+        <p>Poo Hauler is proud to be the Midcoast community's first dedicated pet waste removal service. If you're in Knox County, we can help!</p>
+        <div class="towns">
+          <span class="town">Rockland</span>
+          <span class="town">Camden</span>
+          <span class="town">Thomaston</span>
+          <span class="town">Belfast</span>
+          <span class="town">Warren</span>
+          <span class="town">Waldoboro</span>
+          <span class="town">Rockport</span>
+          <span class="town">Union</span>
+          <span class="town">Cushing</span>
+          <span class="town">Owls Head</span>
+          <span class="town">South Thomaston</span>
+          <span class="town">Hope</span>
+        </div>
+        <br>
+        <p style="font-size:0.9rem; color:var(--mid);">Not sure if we serve your area? Give us a call and we'll figure it out.</p>
+        <br>
+        <a href="tel:2079753039" class="btn-primary">📞 Call 207-975-3039</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <p class="section-label">From the Community</p>
+  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1; color:var(--brown); letter-spacing:1px; margin-bottom:0.5rem;">Real People.<br>Really Clean Yards.</h2>
+
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">🐕</div>
+        <div>
+          <h4>Knox County Dog Owner</h4>
+          <span>Rockland, ME</span>
+        </div>
+      </div>
+      <p>"Finally a service that comes out to my area! My backyard used to be a disaster every spring. Not anymore — Poo Hauler takes care of everything."</p>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">🐾</div>
+        <div>
+          <h4>Happy Customer</h4>
+          <span>Warren, ME</span>
+        </div>
+      </div>
+      <p>"Super reliable and professional. They come every week and I never have to think about it. 100% worth every penny!"</p>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">🦴</div>
+        <div>
+          <h4>3-Dog Household</h4>
+          <span">Camden, ME</span>
+        </div>
+      </div>
+      <p>"We have three big dogs. Our yard was a warzone. These guys came out and did a spring cleanup in no time — absolute lifesavers."</p>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <h2>Ready for a Cleaner Yard?</h2>
+  <p>Give us a call or text today for a free quote. We're out in the field every day and can usually schedule you within the week.</p>
+  <div class="cta-actions">
+    <a href="tel:2079753039" class="btn-white">📞 Call 207-975-3039</a>
+    <a href="sms:2079753039" class="btn-outline-white">💬 Send a Text</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>POO HAULER</h3>
+        <p>Knox County, Maine's first and most trusted pet waste removal service. Proudly serving the Midcoast community — one yard at a time.</p>
+        <br>
+        <a href="tel:2079753039" style="color:var(--orange); font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px; text-decoration:none;">207-975-3039</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Weekly Cleanup</a>
+        <a href="#">Bi-Weekly Cleanup</a>
+        <a href="#">One-Time Cleanup</a>
+        <a href="#">Spring Cleanup</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:2079753039">207-975-3039</a>
+        <a href="sms:2079753039">Send a Text</a>
+        <a href="#">Knox County, ME</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Poo Hauler</strong> · Knox County, Maine · All rights reserved · The #1 Pet Waste Removal Service in the Midcoast 💩</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
